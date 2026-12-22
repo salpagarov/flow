@@ -16,4 +16,3 @@ params:
   width: 60rem
   footer: "(автор благодарит алфавит за любезно предоставленные буквы)"
 
-enableGitInfo: true
