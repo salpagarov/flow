@@ -7,11 +7,21 @@
       {{ range .Pages }}
         <li>
           <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{ with os.Stat .File.Path }}
+            {{ $modTime := .ModTime }}
+            {{ if ne $modTime $.Date }}
+              <small>
+                // изменено: {{ $modTime | time.Format "02.01.2006" }} )
+              </small>
+            {{ end }}
+          {{ end }}
+
           {{  if ne .Lastmod .Date }}
             <small>
               ( изменено: {{ .Lastmod | time.Format "02.01.2006" }} )
             </small>
-          {{ end }}          
+          {{ end }}
+          
         </li>
       {{ end }}
     </ul>
